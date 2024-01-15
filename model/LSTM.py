@@ -4,12 +4,9 @@ from tensorflow.keras.metrics import BinaryAccuracy, Precision, Recall, AUC
 
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, multilabel_confusion_matrix, classification_report
 
-import os
-from pathlib import Path
 import seaborn as sns
 import matplotlib.pyplot as plt
 
-SAVE_PATH = Path(os.getcwd()).parent / 'figures'
 
 def get_lstm(input_shape, n_outputs):
     model = Sequential()
@@ -18,7 +15,7 @@ def get_lstm(input_shape, n_outputs):
     model.compile(optimizer='adam', loss='binary_crossentropy', metrics=[BinaryAccuracy(), Precision(), Recall(), AUC()])
     return model
 
-def get_stat_multiclass(y_true, y_pred):# prediction is one lavel onlt
+def get_stat_multiclass(y_true, y_pred, save_path):# prediction is one lavel onlt
     accuracy = accuracy_score(y_true, y_pred)
     precision = precision_score(y_true, y_pred, average='micro')
     recall = recall_score(y_true, y_pred, average='micro')
@@ -41,11 +38,11 @@ def get_stat_multiclass(y_true, y_pred):# prediction is one lavel onlt
     plt.xlabel('Predicted label')
     plt.ylabel('True label')
 
-    plt.savefig(SAVE_PATH / 'Conf_matrix_multiclass.png')
+    plt.savefig(save_path / 'Conf_matrix_multiclass.png')
     #plt.show()
 
 
-def get_stat_multilabel(y_true, y_pred):# prediction can be multiple labels
+def get_stat_multilabel(y_true, y_pred, save_path):# prediction can be multiple labels
     accuracy = accuracy_score(y_true, y_pred)
     precision = precision_score(y_true, y_pred, average='micro')
     recall = recall_score(y_true, y_pred, average='micro')
@@ -73,6 +70,6 @@ def get_stat_multilabel(y_true, y_pred):# prediction can be multiple labels
         ax.set_xlabel('Predicted label')
         ax.set_ylabel('True label')
 
-    plt.savefig(SAVE_PATH / 'Conf_matrix_multilabel.png')
+    plt.savefig(save_path / 'Conf_matrix_multilabel.png')
     #plt.show()
 

@@ -7,6 +7,10 @@ from parameters.param import SYSTEMS, SYSTEMS_VAL, WINDOW, STRIDE, EPOCHS,  BATC
 from model import LSTM
 
 BASE = Path(os.getcwd())
+SAVE_PATH = BASE/'figures'
+
+if not os.path.exists(SAVE_PATH):
+    os.makedirs(SAVE_PATH)
 
 if __name__ == "__main__":
     # 0) Fix the seed and define the parameters
@@ -37,7 +41,7 @@ if __name__ == "__main__":
     y_pred  = model_1.predict(X_valid)
     y_pred = y_pred.round()
 
-    LSTM.get_stat_multiclass(y_valid, y_pred)
+    LSTM.get_stat_multiclass(y_valid, y_pred, SAVE_PATH)
 
     ###############################################
 
@@ -56,6 +60,6 @@ if __name__ == "__main__":
     y_pred  = model_2.predict(X_valid)
     y_pred = y_pred.round()
 
-    LSTM.get_stat_multilabel(y_valid, y_pred)
+    LSTM.get_stat_multilabel(y_valid, y_pred, SAVE_PATH)
 
    
