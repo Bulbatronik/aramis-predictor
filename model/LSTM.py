@@ -36,8 +36,9 @@ def get_stat_multiclass(y_true, y_pred):# prediction is one lavel onlt
     plt.title(f'Confusion Matrix')
     plt.xlabel('Predicted label')
     plt.ylabel('True label')
-    plt.show()
 
+    plt.savefig('/figures/Conf_matrix_multiclass.png')
+    #plt.show()
 
 
 def get_stat_multilabel(y_true, y_pred):# prediction can be multiple labels
@@ -68,5 +69,6 @@ def get_stat_multilabel(y_true, y_pred):# prediction can be multiple labels
         ax.set_xlabel('Predicted label')
         ax.set_ylabel('True label')
 
-    plt.show()
+    plt.savefig('/figures/Conf_matrix_multilabel.png')
+    #plt.show()
 
