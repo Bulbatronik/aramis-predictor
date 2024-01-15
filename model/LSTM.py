@@ -4,8 +4,12 @@ from tensorflow.keras.metrics import BinaryAccuracy, Precision, Recall, AUC
 
 from sklearn.metrics import accuracy_score, precision_score, recall_score, f1_score, confusion_matrix, multilabel_confusion_matrix, classification_report
 
+import os
+from pathlib import Path
 import seaborn as sns
 import matplotlib.pyplot as plt
+
+SAVE_PATH = Path(os.getcwd()).parent / 'figures'
 
 def get_lstm(input_shape, n_outputs):
     model = Sequential()
@@ -37,7 +41,7 @@ def get_stat_multiclass(y_true, y_pred):# prediction is one lavel onlt
     plt.xlabel('Predicted label')
     plt.ylabel('True label')
 
-    plt.savefig('/figures/Conf_matrix_multiclass.png')
+    plt.savefig(SAVE_PATH / 'Conf_matrix_multiclass.png')
     #plt.show()
 
 
@@ -69,6 +73,6 @@ def get_stat_multilabel(y_true, y_pred):# prediction can be multiple labels
         ax.set_xlabel('Predicted label')
         ax.set_ylabel('True label')
 
-    plt.savefig('/figures/Conf_matrix_multilabel.png')
+    plt.savefig(SAVE_PATH / 'Conf_matrix_multilabel.png')
     #plt.show()
 
