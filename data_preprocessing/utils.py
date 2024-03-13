@@ -35,10 +35,26 @@ def find_transition_position(arr):
     ------
         arr: array of zeros and ones
     """
+    # there is a changepoint in the component
     for i in range(len(arr)):
         if arr[i] == 1:
             return int(i)
+    
+    # the component broke down the system by entering the abnormal state (4 abn -> failure of the system)  
+    if len(arr) < 1000:
+        return len(arr)
+    
+    # the component did not enter abmormal state -> no changepoint time
     return np.nan
+    
+    
+    # if len(arr) < 1000: # broke down
+    #     return len(arr)
+    
+    #for i in range(len(arr)):
+    #    if arr[i] == 1:
+    #        return int(i)
+    #return np.nan
 
 
 def train_mat2csv(data, save_path):
