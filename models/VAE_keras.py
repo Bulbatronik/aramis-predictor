@@ -1,5 +1,6 @@
-import keras
 import tensorflow as tf
+from tensorflow import keras
+#from tensorflow.keras import layers
 from keras import layers
 
 # Create a sampling layer
@@ -16,7 +17,7 @@ class Sampling(layers.Layer):
 
 class VAE(keras.Model):
     
-    def init_encoder(self, params):
+    def init_encoder(self, params, summary):
         # Build the encoder
         encoder_inputs = keras.Input(shape=(params['window_size'], params['num_features'])) # (window_size, num_features) 
         x = layers.LSTM(params['num_neur1'], return_sequences=True)(encoder_inputs)
@@ -26,10 +27,11 @@ class VAE(keras.Model):
         z_log_var = layers.Dense(params['latent_dim'], name="z_log_var")(x)
         z = Sampling()([z_mean, z_log_var])
         encoder = keras.Model(encoder_inputs, [z_mean, z_log_var, z], name="encoder")
-        encoder.summary()
+        if summary:
+            encoder.summary()
         return encoder
         
-    def init_decoder(self, params):
+    def init_decoder(self, params, summary):
         # Build the decoder
         latent_inputs = keras.Input(shape=(params['latent_dim'],))
         x = layers.RepeatVector(params['window_size'])(latent_inputs)
@@ -38,13 +40,14 @@ class VAE(keras.Model):
         x = layers.LSTM(params['num_neur1'], return_sequences=True)(x)
         decoder_outputs = layers.TimeDistributed(layers.Dense(params['num_features']))(x)
         decoder = keras.Model(latent_inputs, decoder_outputs, name="decoder")
-        decoder.summary()
+        if summary:
+            decoder.summary()
         return decoder
         
-    def __init__(self, params, kl_weight=1, rec_weight=1, **kwargs):
+    def __init__(self, params, kl_weight=1, rec_weight=1, summary=False, **kwargs):
         super().__init__(**kwargs)
-        self.encoder = self.init_encoder(params)
-        self.decoder = self.init_decoder(params)
+        self.encoder = self.init_encoder(params, summary)
+        self.decoder = self.init_decoder(params, summary),
         self.kl_weight = kl_weight
         self.rec_weight = rec_weight # NUM_FEATURES*WINDOW_SIZE
         self.total_loss_tracker = keras.metrics.Mean(name="total_loss")
