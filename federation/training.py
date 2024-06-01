@@ -1,4 +1,3 @@
-from tensorflow import keras
 from .steps import set_global_params, local_train, store_local_weights, get_avg_weights
 
 def FL_vae_training(params, models_clients, x_train_clients, 
@@ -19,7 +18,7 @@ def FL_vae_training(params, models_clients, x_train_clients,
             local_train(models_clients[c], x_train_clients[c], params)
             # store local weights
             weights_dict_enc_clients, weights_dict_dec_clients = store_local_weights(models_clients[c], weights_dict_enc_clients, weights_dict_dec_clients, 
-                                                                                     encoder_layers, decoder_layers)
+                                                                                     encoder_layers, decoder_layers, c)
         # set global weights to the average of the local weights
         weights_dict_enc_global, weights_dict_dec_global = get_avg_weights(weights_dict_enc_global, weights_dict_dec_global,
                                                   weights_dict_enc_clients, weights_dict_dec_clients, 
