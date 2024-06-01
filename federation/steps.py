@@ -33,7 +33,7 @@ def get_avg_weights(weights_dict_enc_global, weights_dict_dec_global,
     
     def avg_weights(weights_dict_global, weights_dict_clients, layers, num_clients):  
         for layer_name in layers:
-            for l in range(len(weights_dict_clients[layer_name])):
+            for l in range(len(weights_dict_clients[layer_name][0])):
                 for c in range(num_clients):
                     if l == 0:
                         weights_dict_global[layer_name][l] = weights_dict_clients[layer_name][c][l]
