@@ -13,7 +13,7 @@ def set_global_params(model, weights_dict_enc_global, weights_dict_dec_global):
     
 def local_train(model, data, params):
     print('Training the client model')
-    model.compile(optimizer=keras.optimizers.Adam(learning_rate=params['learning_rate']))
+    model.compile(optimizer=keras.optimizers.SGD(learning_rate=params['learning_rate']))
     model.fit(data, epochs=params['local_epochs'], batch_size=params['batch_size'], shuffle=True)
 
     
