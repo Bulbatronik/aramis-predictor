@@ -1,19 +1,17 @@
 from models.VAE_keras import VAE
 
-def setup_clients(params):
-    # global model
-    vae_global = VAE(params, rec_weight=params['num_features']*params['window_size']) 
-    weights_enc = vae_global.encoder.get_weights()
-    weights_dec = vae_global.decoder.get_weights()
+def setup_clients(params): # initialize clients the same way
+    vae_init = VAE(params) 
+    weights_enc = vae_init.encoder.get_weights()
+    weights_dec = vae_init.decoder.get_weights()
     # local models
     vae_clients = []
-    for _ in range(params['num_clients']):
+    for c in range(params['num_clients']):
         # set the weights of the local models to be the same as the global model
-        new_model = VAE(params, rec_weight=params['num_features']*params['window_size'])
+        new_model = VAE(params, name=f'client_{c}')
         new_model.encoder.set_weights(weights_enc)
         new_model.decoder.set_weights(weights_dec)
         vae_clients.append(new_model)
-        
     return vae_clients
 
 def setup_weights(vae_model, layers, params, part='encoder'):
