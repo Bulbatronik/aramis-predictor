@@ -100,8 +100,8 @@ def plot_mse(mse, tau, threshold, path='../figures/mse.png'):
                     linestyle="--",
                     linewidth=1,
                 )
-    plt.title('Timestep by Timestep Mean Squared Error')
-    plt.xlabel('Timestep')
+    plt.title('Reconstruction Error')
+    plt.xlabel('Time [atu]')
     plt.ylabel('MSE')
     plt.grid(True)
     plt.savefig(path)  # Save plot to a file

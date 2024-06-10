@@ -13,7 +13,7 @@ def threshold(mse, quartile=0.95):
 
 def precision_recall_f1(normal_mse, abnormal_mse, threshold):
     mse_total = np.concatenate((normal_mse, abnormal_mse))
-
+    # TODO: Make sure you look only after the change point as a true positive 
     tp = sum(abnormal_mse > threshold)
     fp = sum(normal_mse > threshold)
     fn = sum(abnormal_mse < threshold)
