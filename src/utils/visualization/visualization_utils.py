@@ -85,7 +85,7 @@ def plot_results(true, pred, system, component, tau, path='../figures/result.png
 
 def plot_mse(mse, tau, threshold, path='../figures/mse.png'):
 # Plot timestep by timestep MSE
-    plt.figure(figsize=(8, 4))
+    plt.figure(figsize=(6, 4))
     plt.plot(np.arange(1, len(mse) + 1), mse, color='blue')
     if ~isnan(tau):
         plt.axvline(
@@ -104,7 +104,7 @@ def plot_mse(mse, tau, threshold, path='../figures/mse.png'):
     plt.xlabel('Time [atu]')
     plt.ylabel('MSE')
     plt.grid(True)
-    plt.savefig(path)  # Save plot to a file
+    plt.savefig(path, bbox_inches='tight', pad_inches=0)  # Save plot to a file
     plt.show()
 
 def plot_mse_hist(normal_mse, abnormal_mse, thr, path='../figures/mse_hist.png'):

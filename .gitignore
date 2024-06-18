@@ -1,0 +1,28 @@
+# Jupyter Notebooks
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Data
+#src/data/raw/
+src/data/preprocessed/
+
+# Models
+src/weights/
+
+# Results
+src/results/csv/
+src/results/logs/
+
+# VSCode
+.vscode/
+
+# Environment
+.env
+
+# Data
+*.csv

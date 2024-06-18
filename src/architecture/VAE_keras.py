@@ -207,8 +207,7 @@ class VAE(keras.Model):
         self.kl_weight = params['kl_weight']
         self.learning_rate = params['learning_rate']
         
-        #self.optimizer = keras.optimizers.SGD(learning_rate=self.learning_rate) # TODO: SGD
-        # emcoder
+        # encoder
         self.input_enc = keras.Input(shape=(self.seq_len, self.feat_dim), name='input_enc')
         self.lstm_enc0 = layers.LSTM(self.hidden_layer_sizes[0], return_sequences=True,  name='lstm_enc_0')#, input_shape=(self.seq_len, self.feat_dim))
         self.lstm_enc1 = layers.LSTM(self.hidden_layer_sizes[1], return_sequences=False, name='lstm_enc_1')
@@ -240,11 +239,6 @@ class VAE(keras.Model):
         
         # Sample z from the mean and log variance
         z = self.samp([z_mean, z_log_var])
-
-        #batch = tf.shape(z_mean)[0]
-        #dim = tf.shape(z_mean)[1]
-        #epsilon = tf.random.normal(shape=(batch, dim))
-        #z = z_mean + tf.exp(0.5 * z_log_var) * epsilon
         
         # Pass the decoder
         x = self.rep_vec(z)
@@ -255,30 +249,7 @@ class VAE(keras.Model):
         return model
     
     def call(self, x):
-        # Pass the input through the encoder
-        """x = self.lstm_enc0(x)
-        x = self.lstm_enc1(x)
-        z_mean = self.z_mean(x)
-        z_log_var = self.z_log_var(x)
-        
-        # Sample z from the mean and log variance
-        batch = tf.shape(z_mean)[0]
-        dim = tf.shape(z_mean)[1]
-        epsilon = tf.random.normal(shape=(batch, dim))
-        z = z_mean + tf.exp(0.5 * z_log_var) * epsilon
-        
-        # Pass the decoder
-        x = self.rep_vec(z)
-        x = self.lstm_dec0(x)
-        x = self.lstm_dec1(x)
-        decoded = self.time_distr(x)
-        
-        #kl_loss = -0.5 * tf.reduce_sum(1 + z_log_var - tf.square(z_mean) - tf.exp(z_log_var), axis=-1)
-        #self.add_loss(tf.reduce_mean(kl_loss))
-        return decoded, z_mean, z_log_var"""
         return self.vae(x)
-    
-    
 
     @property
     def metrics(self):
@@ -291,9 +262,6 @@ class VAE(keras.Model):
     def train_step(self, data):
         with tf.GradientTape() as tape:
             reconstruction, z_mean, z_log_var = self(data)#self.call(data)
-            #reconstruction_loss = tf.reduce_mean(tf.keras.losses.mse(data, reconstruction), axis=-1) #reduce_sum
-            #kl_loss = -0.5 * tf.reduce_sum(1 + z_log_var - tf.square(z_mean) - tf.exp(z_log_var), axis=-1)
-            #total_loss = tf.reduce_mean(kl_loss + reconstruction_loss)
             reconstruction_loss = self.rec_weight * keras.losses.mean_squared_error(data, reconstruction)
             kl_loss = -0.5 * (1 + z_log_var - tf.square(z_mean) - tf.exp(z_log_var))
             kl_loss = self.kl_weight * tf.reduce_mean(tf.reduce_sum(kl_loss, axis=1))
@@ -316,8 +284,6 @@ class VAE(keras.Model):
         os.makedirs(model_dir, exist_ok=True)
         
         vae_wts = self.vae.get_weights()
-        #decoder_wts = self.decoder.get_weights()
-        
         joblib.dump(vae_wts, os.path.join(model_dir, f'{self.model_name}_wts.h5'))
          
         dict_params = {

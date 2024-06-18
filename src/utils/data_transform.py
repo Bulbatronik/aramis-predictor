@@ -59,9 +59,11 @@ def train_mat2csv(data, save_path):
             DF = pd.concat([DF, df], ignore_index=True)
     rows_to_int = ['sys', 'comp', 't', 'y', 'tau']
     DF[rows_to_int] = DF[rows_to_int].astype('Int64')
-    DF.to_csv(save_path / "data/aramis_train.csv", index=False)
     
+    DF.to_csv(save_path / "data/train.csv", index=False)
     
+
+
 def create_sequences(df, window=50, stride=1, shuffle=False):
     """
     Args:
