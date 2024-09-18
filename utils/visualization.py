@@ -58,14 +58,18 @@ def plot_results(true, pred, system, component, tau, path='../figures/result.png
     sensors = [f"Sensor {i+1}" for i in range(10)]
 
     fig, axes = subplots_centered(nrows=4, ncols=3, figsize=(10, 7), nfigs=10)
-    fig.suptitle(f"System {system}, Component {component}", fontsize=14)
-
+    #fig.suptitle(f"System {system}, Component {component}", fontsize=14)
+    if not isnan(tau):
+        fig.suptitle("Anomalous component", fontsize=20)
+    else:
+        fig.suptitle("Normal component", fontsize=20)
+        
     for i, (s, ax) in enumerate(zip(sensors, axes)):
         ax.plot(true[:, i], linewidth=0.3, color="blue", label="Original")
         ax.plot(pred[:, i], linewidth=0.3, color="red", label="Reconstructed")
         ax.fill_between(np.arange(len(true[:, i])), pred[:, i], true[:, i], color='lightcoral')
         
-        if ~isnan(tau):
+        if not isnan(tau):
             ax.axvline(
                 x=tau,
                 color="red",
@@ -73,7 +77,7 @@ def plot_results(true, pred, system, component, tau, path='../figures/result.png
                 linewidth=1,
             )
             
-        ax.set_title(s)
+        ax.set_title(s, fontsize=14)
         ax.set_xlabel("Timestamp")
         ax.set_xlim([0, true.shape[0] + 1])
 
@@ -82,8 +86,45 @@ def plot_results(true, pred, system, component, tau, path='../figures/result.png
     plt.show()
     
 
+def plot_one(true, system, component, tau, orig=True, path='../figures/result.png'):
+    sensors = [f"Sensor {i+1}" for i in range(10)]
 
-def plot_mse(mse, tau, threshold, path='../figures/mse.png'):
+    fig, axes = subplots_centered(nrows=4, ncols=3, figsize=(10, 7), nfigs=10)
+    #fig.suptitle(f"System {system}, Component {component}", fontsize=14)
+    if not isnan(tau):
+        fig.suptitle("Anomalous component", fontsize=20)
+    else:
+        fig.suptitle("Normal component", fontsize=20)
+    
+    if orig:
+        color = "blue"
+    else:
+        color = "red"    
+    for i, (s, ax) in enumerate(zip(sensors, axes)):
+        ax.plot(true[:, i], linewidth=0.3, color=color, label="Original")
+        #ax.plot(pred[:, i], linewidth=0.3, color="red", label="Reconstructed")
+        #ax.fill_between(np.arange(len(true[:, i])), pred[:, i], true[:, i], color='lightcoral')
+        
+        if not isnan(tau):
+            ax.axvline(
+                x=tau,
+                color="red",
+                linestyle="--",
+                linewidth=1,
+            )
+            
+        ax.set_title(s, fontsize=14)
+        ax.set_xlabel("Timestamp")
+        ax.set_xlim([0, true.shape[0] + 1])
+
+    plt.tight_layout()
+    plt.savefig(path)  # Save plot to a file
+    plt.show()
+
+
+
+
+def plot_mse(mse, tau, threshold, y_max=None, path='../figures/mse.png'):
 # Plot timestep by timestep MSE
     plt.figure(figsize=(8, 4))
     plt.plot(np.arange(1, len(mse) + 1), mse, color='blue')
@@ -100,10 +141,11 @@ def plot_mse(mse, tau, threshold, path='../figures/mse.png'):
                     linestyle="--",
                     linewidth=1,
                 )
-    plt.title('Reconstruction Error')
-    plt.xlabel('Time [atu]')
-    plt.ylabel('MSE')
+    plt.title('Reconstruction Error', fontsize=20)
+    plt.xlabel('Time [atu]', fontsize=14)
+    plt.ylabel('MSE', fontsize=14)
     plt.grid(True)
+    plt.axis([None, None, 0, y_max])
     plt.savefig(path)  # Save plot to a file
     plt.show()
 
